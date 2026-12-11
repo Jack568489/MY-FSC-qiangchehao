@@ -1,0 +1,1557 @@
+{
+  "paper_name": "2026规则新题50道",
+  "questions": [
+    {
+      "number": 1,
+      "chapter": "A",
+      "chapter_name": "第一章 管理规定",
+      "type": "single",
+      "stem": "2026版规则规定，普通车队参赛总注册队员人数（不包括指导教师和1名新闻官）不得超过多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "24人"
+        },
+        {
+          "key": "B",
+          "text": "29人"
+        },
+        {
+          "key": "C",
+          "text": "35人"
+        },
+        {
+          "key": "D",
+          "text": "58人"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "2026版规则规定，普通车队参赛总注册队员人数（不包括指导教师和1名新闻官）不得超过多少人？",
+      "warnings": []
+    },
+    {
+      "number": 2,
+      "chapter": "A",
+      "chapter_name": "第一章 管理规定",
+      "type": "single",
+      "stem": "截止比赛时，毕业不超过多少个月的应届毕业生仍具备参赛资格？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6个月"
+        },
+        {
+          "key": "B",
+          "text": "7个月"
+        },
+        {
+          "key": "C",
+          "text": "9个月"
+        },
+        {
+          "key": "D",
+          "text": "12个月"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "截止比赛时，毕业不超过多少个月的应届毕业生仍具备参赛资格？",
+      "warnings": []
+    },
+    {
+      "number": 3,
+      "chapter": "A",
+      "chapter_name": "第一章 管理规定",
+      "type": "single",
+      "stem": "中国赛的注册费用为多少人民币？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3000元"
+        },
+        {
+          "key": "B",
+          "text": "5000元"
+        },
+        {
+          "key": "C",
+          "text": "8000元"
+        },
+        {
+          "key": "D",
+          "text": "10000元"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "中国赛的注册费用为多少人民币？",
+      "warnings": []
+    },
+    {
+      "number": 4,
+      "chapter": "A",
+      "chapter_name": "第一章 管理规定",
+      "type": "single",
+      "stem": "车队提出抗议须抵押其已得分值中的多少分，作为被驳回时的扣分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10分"
+        },
+        {
+          "key": "B",
+          "text": "20分"
+        },
+        {
+          "key": "C",
+          "text": "25分"
+        },
+        {
+          "key": "D",
+          "text": "30分"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "车队提出抗议须抵押其已得分值中的多少分，作为被驳回时的扣分？",
+      "warnings": []
+    },
+    {
+      "number": 5,
+      "chapter": "A",
+      "chapter_name": "第一章 管理规定",
+      "type": "single",
+      "stem": "除非另有明确规定，否则违反规则至少会被扣多少分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10分"
+        },
+        {
+          "key": "B",
+          "text": "20分"
+        },
+        {
+          "key": "C",
+          "text": "30分"
+        },
+        {
+          "key": "D",
+          "text": "50分"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "除非另有明确规定，否则违反规则至少会被扣多少分？",
+      "warnings": []
+    },
+    {
+      "number": 6,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "赛车的轴距（前后车轴轴线在地面投影之间的距离）至少为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1500mm"
+        },
+        {
+          "key": "B",
+          "text": "1525mm"
+        },
+        {
+          "key": "C",
+          "text": "1550mm"
+        },
+        {
+          "key": "D",
+          "text": "1600mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "赛车的轴距（前后车轴轴线在地面投影之间的距离）至少为多少？",
+      "warnings": []
+    },
+    {
+      "number": 7,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "赛车轮辋直径必须至少为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "200.0mm"
+        },
+        {
+          "key": "B",
+          "text": "203.2mm"
+        },
+        {
+          "key": "C",
+          "text": "205.0mm"
+        },
+        {
+          "key": "D",
+          "text": "210.0mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "赛车轮辋直径必须至少为多少？",
+      "warnings": []
+    },
+    {
+      "number": 8,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "赛车较小的轮距（前轮或后轮）必须不小于较大轮距的多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "70%"
+        },
+        {
+          "key": "B",
+          "text": "75%"
+        },
+        {
+          "key": "C",
+          "text": "80%"
+        },
+        {
+          "key": "D",
+          "text": "85%"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "赛车较小的轮距（前轮或后轮）必须不小于较大轮距的多少？",
+      "warnings": []
+    },
+    {
+      "number": 9,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "允许后轮转向时，后轮的角位移需被机械限位装置限制在最大多少度？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5°"
+        },
+        {
+          "key": "B",
+          "text": "6°"
+        },
+        {
+          "key": "C",
+          "text": "7°"
+        },
+        {
+          "key": "D",
+          "text": "10°"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "允许后轮转向时，后轮的角位移需被机械限位装置限制在最大多少度？",
+      "warnings": []
+    },
+    {
+      "number": 10,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "2026版规则规定，举升点（快速举升点）采用外径多大的圆形铝管或钢管制作？",
+      "options": [
+        {
+          "key": "A",
+          "text": "20-25mm"
+        },
+        {
+          "key": "B",
+          "text": "25-30mm"
+        },
+        {
+          "key": "C",
+          "text": "30-35mm"
+        },
+        {
+          "key": "D",
+          "text": "35-40mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "2026版规则规定，举升点（快速举升点）采用外径多大的圆形铝管或钢管制作？",
+      "warnings": []
+    },
+    {
+      "number": 11,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "焊接过的哪种管材禁止在基本结构中使用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "钛制或镁制管材"
+        },
+        {
+          "key": "B",
+          "text": "铝制管材"
+        },
+        {
+          "key": "C",
+          "text": "铜制管材"
+        },
+        {
+          "key": "D",
+          "text": "低碳钢管材"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "焊接过的哪种管材禁止在基本结构中使用？",
+      "warnings": []
+    },
+    {
+      "number": 12,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "主环与车架主体结构两侧连接处的内侧距离至少为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "350mm"
+        },
+        {
+          "key": "B",
+          "text": "380mm"
+        },
+        {
+          "key": "C",
+          "text": "400mm"
+        },
+        {
+          "key": "D",
+          "text": "420mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "主环与车架主体结构两侧连接处的内侧距离至少为多少？",
+      "warnings": []
+    },
+    {
+      "number": 13,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "从侧视图看，前环高于侧边防撞结构的部分与垂直方向所成角度不得超过多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10°"
+        },
+        {
+          "key": "B",
+          "text": "15°"
+        },
+        {
+          "key": "C",
+          "text": "20°"
+        },
+        {
+          "key": "D",
+          "text": "25°"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "从侧视图看，前环高于侧边防撞结构的部分与垂直方向所成角度不得超过多少？",
+      "warnings": []
+    },
+    {
+      "number": 14,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "复合材料不允许在以下哪个结构中使用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主环和前环"
+        },
+        {
+          "key": "B",
+          "text": "侧边防撞结构"
+        },
+        {
+          "key": "C",
+          "text": "前隔板"
+        },
+        {
+          "key": "D",
+          "text": "底盘底板"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "复合材料不允许在以下哪个结构中使用？",
+      "warnings": []
+    },
+    {
+      "number": 15,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "正常乘坐并系好安全带时，车手头盔与前环顶端和主环顶端的连线至少保持多少距离？",
+      "options": [
+        {
+          "key": "A",
+          "text": "30mm"
+        },
+        {
+          "key": "B",
+          "text": "40mm"
+        },
+        {
+          "key": "C",
+          "text": "50mm"
+        },
+        {
+          "key": "D",
+          "text": "60mm"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "正常乘坐并系好安全带时，车手头盔与前环顶端和主环顶端的连线至少保持多少距离？",
+      "warnings": []
+    },
+    {
+      "number": 16,
+      "chapter": "T",
+      "chapter_name": "第二章 通用技术规范",
+      "type": "single",
+      "stem": "前环与方向盘前的距离（沿赛车中心线水平测量）不得超过多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "200mm"
+        },
+        {
+          "key": "B",
+          "text": "250mm"
+        },
+        {
+          "key": "C",
+          "text": "300mm"
+        },
+        {
+          "key": "D",
+          "text": "350mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "前环与方向盘前的距离（沿赛车中心线水平测量）不得超过多少？",
+      "warnings": []
+    },
+    {
+      "number": 17,
+      "chapter": "M",
+      "chapter_name": "第三章 替代车架规则",
+      "type": "single",
+      "stem": "替代车架规则中，主环预加载荷 Fz 为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "-5.0kN"
+        },
+        {
+          "key": "B",
+          "text": "-7.0kN"
+        },
+        {
+          "key": "C",
+          "text": "-9.0kN"
+        },
+        {
+          "key": "D",
+          "text": "-12.0kN"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "替代车架规则中，主环预加载荷 Fz 为多少？",
+      "warnings": []
+    },
+    {
+      "number": 18,
+      "chapter": "M",
+      "chapter_name": "第三章 替代车架规则",
+      "type": "single",
+      "stem": "替代车架分析中，前隔板预加载荷 Fx 为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "60kN"
+        },
+        {
+          "key": "B",
+          "text": "90kN"
+        },
+        {
+          "key": "C",
+          "text": "120kN"
+        },
+        {
+          "key": "D",
+          "text": "150kN"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "替代车架分析中，前隔板预加载荷 Fx 为多少？",
+      "warnings": []
+    },
+    {
+      "number": 19,
+      "chapter": "M",
+      "chapter_name": "第三章 替代车架规则",
+      "type": "single",
+      "stem": "侵入体防范检测中，检测板定义为直径多少的圆盘？",
+      "options": [
+        {
+          "key": "A",
+          "text": "200mm"
+        },
+        {
+          "key": "B",
+          "text": "254mm"
+        },
+        {
+          "key": "C",
+          "text": "300mm"
+        },
+        {
+          "key": "D",
+          "text": "350mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "侵入体防范检测中，检测板定义为直径多少的圆盘？",
+      "warnings": []
+    },
+    {
+      "number": 20,
+      "chapter": "CV",
+      "chapter_name": "第四章 燃油车规则",
+      "type": "single",
+      "stem": "驱动赛车的发动机必须为四冲程、排量多少cc以下的活塞式发动机？",
+      "options": [
+        {
+          "key": "A",
+          "text": "610cc"
+        },
+        {
+          "key": "B",
+          "text": "710cc"
+        },
+        {
+          "key": "C",
+          "text": "810cc"
+        },
+        {
+          "key": "D",
+          "text": "1000cc"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "驱动赛车的发动机必须为四冲程、排量多少cc以下的活塞式发动机？",
+      "warnings": []
+    },
+    {
+      "number": 21,
+      "chapter": "CV",
+      "chapter_name": "第四章 燃油车规则",
+      "type": "single",
+      "stem": "汽油燃料赛车进气系统限流阀内部截面最大直径为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "18.0mm"
+        },
+        {
+          "key": "B",
+          "text": "19.0mm"
+        },
+        {
+          "key": "C",
+          "text": "20.0mm"
+        },
+        {
+          "key": "D",
+          "text": "22.0mm"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "汽油燃料赛车进气系统限流阀内部截面最大直径为多少？",
+      "warnings": []
+    },
+    {
+      "number": 22,
+      "chapter": "CV",
+      "chapter_name": "第四章 燃油车规则",
+      "type": "single",
+      "stem": "油车怠速时噪音等级上限为C加权多少分贝？",
+      "options": [
+        {
+          "key": "A",
+          "text": "100分贝"
+        },
+        {
+          "key": "B",
+          "text": "103分贝"
+        },
+        {
+          "key": "C",
+          "text": "108分贝"
+        },
+        {
+          "key": "D",
+          "text": "110分贝"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "油车怠速时噪音等级上限为C加权多少分贝？",
+      "warnings": []
+    },
+    {
+      "number": 23,
+      "chapter": "CV",
+      "chapter_name": "第四章 燃油车规则",
+      "type": "single",
+      "stem": "节气门控制系统必须至少有几个复位弹簧位于节气门体？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1个"
+        },
+        {
+          "key": "B",
+          "text": "2个"
+        },
+        {
+          "key": "C",
+          "text": "3个"
+        },
+        {
+          "key": "D",
+          "text": "4个"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "节气门控制系统必须至少有几个复位弹簧位于节气门体？",
+      "warnings": []
+    },
+    {
+      "number": 24,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "2026版规则规定，驱动系统电池箱输出的最大驱动系统电流不得超过多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "400A"
+        },
+        {
+          "key": "B",
+          "text": "450A"
+        },
+        {
+          "key": "C",
+          "text": "500A"
+        },
+        {
+          "key": "D",
+          "text": "600A"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "2026版规则规定，驱动系统电池箱输出的最大驱动系统电流不得超过多少？",
+      "warnings": []
+    },
+    {
+      "number": 25,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "驱动系统过流保护装置必须至少满足多大的使用温度范围？",
+      "options": [
+        {
+          "key": "A",
+          "text": "0℃~80℃"
+        },
+        {
+          "key": "B",
+          "text": "0℃~85℃"
+        },
+        {
+          "key": "C",
+          "text": "-20℃~85℃"
+        },
+        {
+          "key": "D",
+          "text": "0℃~100℃"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "驱动系统过流保护装置必须至少满足多大的使用温度范围？",
+      "warnings": []
+    },
+    {
+      "number": 26,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "2026版规则规定，驱动系统和低压系统同时存在于一个壳体中时，通过空气隔开需保持多少间距？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15mm"
+        },
+        {
+          "key": "B",
+          "text": "20mm"
+        },
+        {
+          "key": "C",
+          "text": "30mm"
+        },
+        {
+          "key": "D",
+          "text": "按电压等级不同"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "2026版规则规定，驱动系统和低压系统同时存在于一个壳体中时，通过空气隔开需保持多少间距？",
+      "warnings": []
+    },
+    {
+      "number": 27,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "驱动系统测量点应采用达到什么标准、非黑色的4mm电气专业香蕉插座？",
+      "options": [
+        {
+          "key": "A",
+          "text": "600V CAT II"
+        },
+        {
+          "key": "B",
+          "text": "600V CAT III"
+        },
+        {
+          "key": "C",
+          "text": "1000V CAT III"
+        },
+        {
+          "key": "D",
+          "text": "300V CAT II"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "驱动系统测量点应采用达到什么标准、非黑色的4mm电气专业香蕉插座？",
+      "warnings": []
+    },
+    {
+      "number": 28,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "数据记录器必须能在多少分钟内被安装、移出以及更换在一辆比赛状态的赛车上？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10分钟"
+        },
+        {
+          "key": "B",
+          "text": "15分钟"
+        },
+        {
+          "key": "C",
+          "text": "20分钟"
+        },
+        {
+          "key": "D",
+          "text": "25分钟"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "数据记录器必须能在多少分钟内被安装、移出以及更换在一辆比赛状态的赛车上？",
+      "warnings": []
+    },
+    {
+      "number": 29,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "高压断开装置（HVD）必须离地超过多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "300mm"
+        },
+        {
+          "key": "B",
+          "text": "350mm"
+        },
+        {
+          "key": "C",
+          "text": "400mm"
+        },
+        {
+          "key": "D",
+          "text": "450mm"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "高压断开装置（HVD）必须离地超过多少？",
+      "warnings": []
+    },
+    {
+      "number": 30,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "TSAL红灯须以什么频率和占空比连续闪烁？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1-2Hz、50%"
+        },
+        {
+          "key": "B",
+          "text": "2-5Hz、50%"
+        },
+        {
+          "key": "C",
+          "text": "2-5Hz、30%"
+        },
+        {
+          "key": "D",
+          "text": "5-10Hz、50%"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "TSAL红灯须以什么频率和占空比连续闪烁？",
+      "warnings": []
+    },
+    {
+      "number": 31,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "multi",
+      "stem": "每个电池模组（segment）必须满足下列哪些要求？",
+      "options": [
+        {
+          "key": "A",
+          "text": "最大电压不超过120VDC"
+        },
+        {
+          "key": "B",
+          "text": "最大能量不超过6MJ"
+        },
+        {
+          "key": "C",
+          "text": "最大重量不超过12kg"
+        },
+        {
+          "key": "D",
+          "text": "最大电压不超过60VDC"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "每个电池模组（segment）必须满足下列哪些要求？",
+      "warnings": []
+    },
+    {
+      "number": 32,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "电池箱与车体基本结构之间的固定支架每个连接处必须能承受多大的力？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10kN"
+        },
+        {
+          "key": "B",
+          "text": "20kN"
+        },
+        {
+          "key": "C",
+          "text": "30kN"
+        },
+        {
+          "key": "D",
+          "text": "40kN"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "电池箱与车体基本结构之间的固定支架每个连接处必须能承受多大的力？",
+      "warnings": []
+    },
+    {
+      "number": 33,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "每个电池箱中必须至少有几个电池箱隔离继电器（AIRs）？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1个"
+        },
+        {
+          "key": "B",
+          "text": "2个"
+        },
+        {
+          "key": "C",
+          "text": "3个"
+        },
+        {
+          "key": "D",
+          "text": "4个"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "每个电池箱中必须至少有几个电池箱隔离继电器（AIRs）？",
+      "warnings": []
+    },
+    {
+      "number": 34,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "安全回路断开后，驱动系统电压必须在多少秒内降至60VDC以下？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3s"
+        },
+        {
+          "key": "B",
+          "text": "5s"
+        },
+        {
+          "key": "C",
+          "text": "8s"
+        },
+        {
+          "key": "D",
+          "text": "10s"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "安全回路断开后，驱动系统电压必须在多少秒内降至60VDC以下？",
+      "warnings": []
+    },
+    {
+      "number": 35,
+      "chapter": "EV",
+      "chapter_name": "第五章 电车规则",
+      "type": "single",
+      "stem": "电池箱手推车满载的占地面积不能超过多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1200mm×800mm"
+        },
+        {
+          "key": "B",
+          "text": "1500mm×1000mm"
+        },
+        {
+          "key": "C",
+          "text": "1000mm×800mm"
+        },
+        {
+          "key": "D",
+          "text": "1200mm×1000mm"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "电池箱手推车满载的占地面积不能超过多少？",
+      "warnings": []
+    },
+    {
+      "number": 36,
+      "chapter": "AV",
+      "chapter_name": "第六章 无人车规则",
+      "type": "single",
+      "stem": "对于使用低压驱动的无人驾驶赛车，TSAL红灯在电压超过多少时激活？",
+      "options": [
+        {
+          "key": "A",
+          "text": "36VDC"
+        },
+        {
+          "key": "B",
+          "text": "48VDC"
+        },
+        {
+          "key": "C",
+          "text": "60VDC"
+        },
+        {
+          "key": "D",
+          "text": "72VDC"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "对于使用低压驱动的无人驾驶赛车，TSAL红灯在电压超过多少时激活？",
+      "warnings": []
+    },
+    {
+      "number": 37,
+      "chapter": "AV",
+      "chapter_name": "第六章 无人车规则",
+      "type": "single",
+      "stem": "无人车遥控急停系统（RES）发生断电或信号丢失时，赛车必须在多少秒内自动触发安全回路？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.5s"
+        },
+        {
+          "key": "B",
+          "text": "2s"
+        },
+        {
+          "key": "C",
+          "text": "3s"
+        },
+        {
+          "key": "D",
+          "text": "5s"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "无人车遥控急停系统（RES）发生断电或信号丢失时，赛车必须在多少秒内自动触发安全回路？",
+      "warnings": []
+    },
+    {
+      "number": 38,
+      "chapter": "AV",
+      "chapter_name": "第六章 无人车规则",
+      "type": "single",
+      "stem": "无人驾驶系统主开关（ASMS）必须安装在直径不小于多少的什么颜色圆形区域中间？",
+      "options": [
+        {
+          "key": "A",
+          "text": "50mm、蓝色"
+        },
+        {
+          "key": "B",
+          "text": "50mm、红色"
+        },
+        {
+          "key": "C",
+          "text": "50mm、橙色"
+        },
+        {
+          "key": "D",
+          "text": "24mm、蓝色"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "无人驾驶系统主开关（ASMS）必须安装在直径不小于多少的什么颜色圆形区域中间？",
+      "warnings": []
+    },
+    {
+      "number": 39,
+      "chapter": "AV",
+      "chapter_name": "第六章 无人车规则",
+      "type": "single",
+      "stem": "无人驾驶系统状态指示灯（ASSI）黄灯常亮表示无人驾驶系统处于哪个状态？",
+      "options": [
+        {
+          "key": "A",
+          "text": "AS Ready"
+        },
+        {
+          "key": "B",
+          "text": "AS Driving"
+        },
+        {
+          "key": "C",
+          "text": "AS Finished"
+        },
+        {
+          "key": "D",
+          "text": "AS Emergency"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "无人驾驶系统状态指示灯（ASSI）黄灯常亮表示无人驾驶系统处于哪个状态？",
+      "warnings": []
+    },
+    {
+      "number": 40,
+      "chapter": "S",
+      "chapter_name": "第七章 静态项目规则",
+      "type": "single",
+      "stem": "油车&电车的静态项目（成本、商业报告、赛车设计）最高总分是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "300分"
+        },
+        {
+          "key": "B",
+          "text": "325分"
+        },
+        {
+          "key": "C",
+          "text": "350分"
+        },
+        {
+          "key": "D",
+          "text": "400分"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "油车&电车的静态项目（成本、商业报告、赛车设计）最高总分是多少？",
+      "warnings": []
+    },
+    {
+      "number": 41,
+      "chapter": "S",
+      "chapter_name": "第七章 静态项目规则",
+      "type": "single",
+      "stem": "成本分析报告迟于截止日期提交，每迟一天扣多少分、最高扣多少分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每天10分、上限50分"
+        },
+        {
+          "key": "B",
+          "text": "每天10分、上限80分"
+        },
+        {
+          "key": "C",
+          "text": "每天20分、上限80分"
+        },
+        {
+          "key": "D",
+          "text": "每天10分、上限70分"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "成本分析报告迟于截止日期提交，每迟一天扣多少分、最高扣多少分？",
+      "warnings": []
+    },
+    {
+      "number": 42,
+      "chapter": "S",
+      "chapter_name": "第七章 静态项目规则",
+      "type": "single",
+      "stem": "成本与制造分析项目中，最低成本项目占多少分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10分"
+        },
+        {
+          "key": "B",
+          "text": "20分"
+        },
+        {
+          "key": "C",
+          "text": "40分"
+        },
+        {
+          "key": "D",
+          "text": "100分"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "成本与制造分析项目中，最低成本项目占多少分？",
+      "warnings": []
+    },
+    {
+      "number": 43,
+      "chapter": "S",
+      "chapter_name": "第七章 静态项目规则",
+      "type": "single",
+      "stem": "成本标准表旨在反映计划年产量多少台原型车的成本？",
+      "options": [
+        {
+          "key": "A",
+          "text": "500台"
+        },
+        {
+          "key": "B",
+          "text": "1000台"
+        },
+        {
+          "key": "C",
+          "text": "1500台"
+        },
+        {
+          "key": "D",
+          "text": "2000台"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "成本标准表旨在反映计划年产量多少台原型车的成本？",
+      "warnings": []
+    },
+    {
+      "number": 44,
+      "chapter": "S",
+      "chapter_name": "第七章 静态项目规则",
+      "type": "single",
+      "stem": "任何通过附录增加到成本报告中的条目将以标准表中多少倍的成本值计算？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.0倍"
+        },
+        {
+          "key": "B",
+          "text": "1.25倍"
+        },
+        {
+          "key": "C",
+          "text": "0.75倍"
+        },
+        {
+          "key": "D",
+          "text": "1.5倍"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "任何通过附录增加到成本报告中的条目将以标准表中多少倍的成本值计算？",
+      "warnings": []
+    },
+    {
+      "number": 45,
+      "chapter": "D",
+      "chapter_name": "第八章 动态项目规则",
+      "type": "single",
+      "stem": "油车&电车的动态项目最高总分是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "600分"
+        },
+        {
+          "key": "B",
+          "text": "650分"
+        },
+        {
+          "key": "C",
+          "text": "675分"
+        },
+        {
+          "key": "D",
+          "text": "700分"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "油车&电车的动态项目最高总分是多少？",
+      "warnings": []
+    },
+    {
+      "number": 46,
+      "chapter": "D",
+      "chapter_name": "第八章 动态项目规则",
+      "type": "single",
+      "stem": "直线加速测试赛道从起点到终点的直线距离为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "70米"
+        },
+        {
+          "key": "B",
+          "text": "75米"
+        },
+        {
+          "key": "C",
+          "text": "80米"
+        },
+        {
+          "key": "D",
+          "text": "100米"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "直线加速测试赛道从起点到终点的直线距离为多少？",
+      "warnings": []
+    },
+    {
+      "number": 47,
+      "chapter": "D",
+      "chapter_name": "第八章 动态项目规则",
+      "type": "single",
+      "stem": "直线加速测试赛道宽度（有人车）至少为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3米"
+        },
+        {
+          "key": "B",
+          "text": "4.9米"
+        },
+        {
+          "key": "C",
+          "text": "5米"
+        },
+        {
+          "key": "D",
+          "text": "6米"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "直线加速测试赛道宽度（有人车）至少为多少？",
+      "warnings": []
+    },
+    {
+      "number": 48,
+      "chapter": "D",
+      "chapter_name": "第八章 动态项目规则",
+      "type": "single",
+      "stem": "8字绕环测试中，赛车每撞倒或撞掉一个交通锥标，罚时多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.25秒"
+        },
+        {
+          "key": "B",
+          "text": "0.5秒"
+        },
+        {
+          "key": "C",
+          "text": "2秒"
+        },
+        {
+          "key": "D",
+          "text": "1秒"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "8字绕环测试中，赛车每撞倒或撞掉一个交通锥标，罚时多少？",
+      "warnings": []
+    },
+    {
+      "number": 49,
+      "chapter": "D",
+      "chapter_name": "第八章 动态项目规则",
+      "type": "single",
+      "stem": "8字绕环测试两个圆心之间的距离为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "18.25m"
+        },
+        {
+          "key": "B",
+          "text": "15.25m"
+        },
+        {
+          "key": "C",
+          "text": "21.25m"
+        },
+        {
+          "key": "D",
+          "text": "17.10m"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "8字绕环测试两个圆心之间的距离为多少？",
+      "warnings": []
+    },
+    {
+      "number": 50,
+      "chapter": "D",
+      "chapter_name": "第八章 动态项目规则",
+      "type": "single",
+      "stem": "单个队员最多能参加几个动态项目？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2个"
+        },
+        {
+          "key": "B",
+          "text": "3个"
+        },
+        {
+          "key": "C",
+          "text": "4个"
+        },
+        {
+          "key": "D",
+          "text": "5个"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "answer_source": "2026规则",
+      "raw_stem": "单个队员最多能参加几个动态项目？",
+      "warnings": []
+    }
+  ]
+}

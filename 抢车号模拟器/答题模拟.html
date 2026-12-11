@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深职大魅影方程式答题模拟器</title>
+    <link rel="stylesheet" href="魅影答题模拟器.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>深职大魅影方程式答题模拟器</h1>
+            <img src="20240104150905.png" alt="副标题" class="subtitle-image">
+        </header>
+
+        <!-- 主菜单 -->
+        <div id="mainMenu" class="section active">
+            <div class="menu-grid">
+                <div class="menu-card" onclick="app.showBankBrowse()">
+                    <div class="menu-icon">📚</div>
+                    <h3>真题题库</h3>
+                    <p>浏览题目与答案</p>
+                </div>
+                <div class="menu-card" onclick="app.startTrainFlow()">
+                    <div class="menu-icon">🎯</div>
+                    <h3>模拟训练</h3>
+                    <p>按组别抽题训练</p>
+                </div>
+                <div class="menu-card" onclick="app.startRushFlow()">
+                    <div class="menu-icon">⚡</div>
+                    <h3>模拟抢车号</h3>
+                    <p>随机抽题 · 只看对题数</p>
+                </div>
+                <div class="menu-card" onclick="app.showHistory()">
+                    <div class="menu-icon">📈</div>
+                    <h3>历史答题记录</h3>
+                    <p>查看历次成绩</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 真题题库：卷子浏览 -->
+        <div id="bankBrowse" class="section">
+            <div class="section-header">
+                <h2>真题题库</h2>
+                <button class="btn btn-secondary" onclick="showSection('mainMenu')">返回主菜单</button>
+            </div>
+            <div id="bankBrowseList" class="group-list"></div>
+        </div>
+
+        <!-- 真题题库：题目浏览（含答案） -->
+        <div id="bankStudy" class="section">
+            <div class="section-header">
+                <h2 id="bankStudyTitle">题目浏览</h2>
+                <button class="btn btn-secondary" onclick="app.showBankBrowse()">返回题库</button>
+            </div>
+            <div id="bankStudyQuestions" class="quiz-questions"></div>
+        </div>
+
+        <!-- 组别选择（模拟训练 / 模拟抢车号共用） -->
+        <div id="groupSelection" class="section">
+            <div class="section-header">
+                <h2 id="groupSelectionTitle">选择组别</h2>
+                <button class="btn btn-secondary" onclick="showSection('mainMenu')">返回主菜单</button>
+            </div>
+            <p class="hint" style="margin-bottom: 16px;">勾选要参与的组别，提交后随机抽取 10 题。<b>多组负责的题目需勾选其全部所属组别才会被抽到。</b></p>
+            <div id="groupCheckboxes" class="group-checkboxes"></div>
+            <div class="quiz-actions" style="justify-content: center;">
+                <button class="btn btn-secondary" onclick="app.selectAllGroups()">全选</button>
+                <button class="btn btn-secondary" onclick="app.clearAllGroups()">清空</button>
+                <button class="btn btn-primary" onclick="app.startGroupQuiz()">开始抽题</button>
+            </div>
+            <p id="groupCountHint" style="text-align: center; color: #666; margin-top: 14px; font-size: 1.05em;"></p>
+        </div>
+
+        <!-- 开始答题：答题界面 -->
+        <div id="bankQuiz" class="section">
+            <div class="section-header">
+                <h2 id="bankQuizTitle">真题答题</h2>
+                <div class="quiz-info">
+                    <span id="bankTimer">用时: 00:00</span>
+                    <span id="bankInfo"></span>
+                </div>
+                <button class="btn btn-secondary" onclick="exitBankQuiz()">退出答题</button>
+            </div>
+            <div id="bankQuestions" class="quiz-questions"></div>
+            <div class="quiz-actions">
+                <button id="bankSubmitBtn" class="btn btn-primary" onclick="submitBankQuiz()">提交答案</button>
+                <button class="btn btn-secondary" onclick="clearBankAnswers()">清空答案</button>
+            </div>
+            <div id="bankResult" class="quiz-result" style="display: none;"></div>
+        </div>
+
+        <!-- 历史答题记录 -->
+        <div id="history" class="section">
+            <div class="section-header">
+                <h2>历史答题记录</h2>
+                <button class="btn btn-secondary" onclick="showSection('mainMenu')">返回主菜单</button>
+            </div>
+            <div id="historyList" class="group-list"></div>
+            <div class="history-actions">
+                <button class="btn btn-danger" onclick="app.clearHistory()">清空记录</button>
+            </div>
+        </div>
+
+        <!-- 消息提示 -->
+        <div id="toast" class="toast" style="display: none;">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="题库.js"></script>
+    <script src="魅影答题模拟器.js"></script>
+</body>
+</html>
