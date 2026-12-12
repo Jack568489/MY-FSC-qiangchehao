@@ -340,6 +340,15 @@ header p {
     min-width: 0;
 }
 
+/* 题干填空下划线 */
+.q-blank {
+    display: inline-block;
+    min-width: 56px;
+    border-bottom: 2px solid #333;
+    margin: 0 2px;
+    vertical-align: baseline;
+}
+
 /* 题目类型标签（单选/多选） */
 .q-tag {
     display: inline-block;

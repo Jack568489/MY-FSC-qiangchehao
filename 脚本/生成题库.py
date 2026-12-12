@@ -107,7 +107,7 @@ def is_question_num(line):
 
 def is_marker_start(line):
     s = norm(line).strip()
-    return bool(re.match(r"^[\(\[【]?(?:多选|多选题|单选|单选题|不定项)[\)\]】]?", s))
+    return bool(re.match(r"^[\(\[【]?(?:多选题|多选|单选题|单选|不定项)[\)\]】]?", s))
 
 def is_answer_section(line):
     s = norm(line).strip()
@@ -383,7 +383,7 @@ def parse_paper(path):
         # strip markers/leading number from stem for display
         stem_clean = norm(stem)
         stem_clean = re.sub(r"^\s*\d{1,2}\s*[.、．:：]\s*", "", stem_clean)
-        stem_clean = re.sub(r"^\s*[\(\[（【]?(?:多选|多选题|单选|单选题|不定项)[\)\]）】]?\s*", "", stem_clean)
+        stem_clean = re.sub(r"^\s*[\(\[（【]?(?:多选题|多选|单选题|单选|不定项)[\)\]）】]?\s*", "", stem_clean)
         # remove answer bracket from stem end for clean display
         stem_clean = re.sub(r"[\(\[（【]\s*[A-F][A-F、,，\s]*\s*[\)\]）】]\s*(?:[\(\[（【]?多选[\)\]）】]?)?\s*[。.：:]*\s*$", "", stem_clean)
         stem_clean = re.sub(r"[\(\[（【]\s*[A-F][A-F、,，\s]*\s*解析.*?[\)\]）】]\s*$", "", stem_clean)

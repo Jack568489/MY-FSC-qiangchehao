@@ -1,4 +1,4 @@
-const FSC_GROUPS = ["电控组", "车架组", "底盘组", "车身空套组", "车手组", "商业运营组"];
+const FSC_GROUPS = ["电气", "车架", "底盘", "空套", "动态项目", "赛车设计与商业报告"];
 
 class AnswerSimulator {
     constructor() {
@@ -719,6 +719,12 @@ class AnswerSimulator {
             .replace(/"/g, '&quot;');
     }
 
+    // 题干渲染：把填空下划线（____/＿）替换为带下划线的空格
+    formatStem(str) {
+        const escaped = this.escapeHtml(str);
+        return escaped.replace(/_{2,}|＿{1,}/g, '<span class="q-blank"></span>');
+    }
+
     showBankSelection() {
         this.showSection('bankSelection');
         this.renderBankPapers();
@@ -804,7 +810,7 @@ class AnswerSimulator {
                     <div class="quiz-question-number">${i + 1}</div>
                     <div class="quiz-question-title">
                         ${q.type === 'multi' ? '<span class="q-tag q-tag-multi">多选</span>' : '<span class="q-tag q-tag-single">单选</span>'}
-                        <span>${this.escapeHtml(q.stem) || '(无题干)'}</span>
+                        <span>${this.formatStem(q.stem) || '(无题干)'}</span>
                     </div>
                 </div>
                 <div class="quiz-options">
@@ -975,7 +981,7 @@ class AnswerSimulator {
                     <div class="quiz-question-number">${i + 1}</div>
                     <div class="quiz-question-title">
                         ${q.type === 'multi' ? '<span class="q-tag q-tag-multi">多选</span>' : '<span class="q-tag q-tag-single">单选</span>'}
-                        <span>${this.escapeHtml(q.stem) || '(无题干)'}</span>
+                        <span>${this.formatStem(q.stem) || '(无题干)'}</span>
                     </div>
                 </div>
                 <div class="quiz-options">
