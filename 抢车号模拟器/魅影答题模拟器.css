@@ -320,6 +320,8 @@ header p {
     color: white;
     width: 35px;
     height: 35px;
+    min-width: 35px;
+    min-height: 35px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -327,12 +329,15 @@ header p {
     font-weight: bold;
     margin-right: 15px;
     font-size: 1.1em;
+    flex-shrink: 0;
 }
 
 .quiz-question-title {
     font-size: 1.3em;
     font-weight: 600;
     color: #333;
+    flex: 1;
+    min-width: 0;
 }
 
 /* 题目类型标签（单选/多选） */
@@ -403,6 +408,40 @@ header p {
 .history-actions {
     margin-top: 20px;
     text-align: right;
+}
+
+/* 右侧常驻计时器 */
+.side-timer {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    text-align: center;
+    z-index: 999;
+}
+
+.side-timer-label {
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.side-timer-time {
+    font-size: 1.7em;
+    font-weight: 700;
+    color: #333;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 冷却中的提交按钮 */
+.btn-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #6c757d !important;
 }
 
 /* 组别选择 */

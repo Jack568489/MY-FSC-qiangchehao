@@ -21,6 +21,8 @@ class AnswerSimulator {
         this.quizMode = 'train';
         this.rushLog = [];
         this.recentDrawnIds = [];
+        this.cooldown = 0;
+        this.cooldownTimer = null;
         
         this.init();
     }
@@ -692,12 +694,20 @@ class AnswerSimulator {
 
     loadBank() {
         this.bankPapers = (window.FSC_QUESTION_BANK && window.FSC_QUESTION_BANK.papers) || [];
-        // 给每道题赋稳定唯一 id，用于“最近3次不重复”去重
+        // 给每道题赋稳定唯一 id 与“内容指纹”，用于最近3次不重复去重
         this.bankPapers.forEach(p => {
             p.questions.forEach(q => {
                 q._id = p.name + '::' + q.number;
+                q._contentKey = this.contentKey(q);
             });
         });
+    }
+
+    // 题目内容指纹：题干 + 选项文本（去空白、排序），相同内容视为同一题
+    contentKey(q) {
+        const stem = (q.stem || '').replace(/\s+/g, '');
+        const opts = (q.options || []).map(o => (o.text || '').replace(/\s+/g, '')).sort().join('|');
+        return stem + '||' + opts;
     }
 
     escapeHtml(str) {
@@ -822,12 +832,15 @@ class AnswerSimulator {
         this.bankStartTime = Date.now();
         this.bankSubmitted = false;
         this.startBankTimer();
+        this.stopCooldown();
 
         document.getElementById('bankQuizTitle').textContent = `真题答题 - ${paper.name}`;
         document.getElementById('bankInfo').textContent = `${paper.questions.length} 道题目`;
         document.getElementById('bankResult').style.display = 'none';
         const submitBtn = document.getElementById('bankSubmitBtn');
         if (submitBtn) submitBtn.style.display = '';
+        const sideTimer = document.getElementById('sideTimer');
+        if (sideTimer) sideTimer.style.display = 'block';
         this.renderBankQuestions();
         this.showSection('bankQuiz');
         this.showToast(`已开始答题：${paper.name}`, 'success');
@@ -856,11 +869,11 @@ class AnswerSimulator {
         this.showSection('groupSelection');
     }
 
-    // 从题目池随机抽取 count 道题；最近 3 次抽过的题目不重复
+    // 从题目池随机抽取 count 道题；最近 3 次抽过的题目不重复（按内容判重）
     drawQuestions(pool, count) {
         const excluded = new Set();
         this.recentDrawnIds.forEach(ids => ids.forEach(id => excluded.add(id)));
-        let candidates = pool.filter(q => !excluded.has(q._id));
+        let candidates = pool.filter(q => !excluded.has(q._contentKey || q._id));
         if (candidates.length < count) {
             candidates = pool.slice(); // 新鲜题不足时放开
         }
@@ -869,7 +882,7 @@ class AnswerSimulator {
             [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
         }
         const selected = candidates.slice(0, Math.min(count, candidates.length));
-        this.recentDrawnIds.push(selected.map(q => q._id));
+        this.recentDrawnIds.push(selected.map(q => q._contentKey || q._id));
         if (this.recentDrawnIds.length > 3) this.recentDrawnIds.shift();
         return selected;
     }
@@ -981,10 +994,11 @@ class AnswerSimulator {
         this.stopBankTimer();
         this.bankTimer = setInterval(() => {
             const elapsed = Date.now() - this.bankStartTime;
-            const minutes = Math.floor(elapsed / 60000);
-            const seconds = Math.floor((elapsed % 60000) / 1000);
+            const timeStr = this.formatTime(elapsed);
             const el = document.getElementById('bankTimer');
-            if (el) el.textContent = `用时: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (el) el.textContent = `用时: ${timeStr}`;
+            const side = document.getElementById('sideTimerTime');
+            if (side) side.textContent = timeStr;
         }, 1000);
     }
 
@@ -992,6 +1006,45 @@ class AnswerSimulator {
         if (this.bankTimer) {
             clearInterval(this.bankTimer);
             this.bankTimer = null;
+        }
+    }
+
+    // ===== 提交冷却（模拟抢车号 30s）=====
+    startCooldown(seconds = 30) {
+        if (this.cooldownTimer) clearInterval(this.cooldownTimer);
+        this.cooldown = seconds;
+        this.updateCooldownUI();
+        this.cooldownTimer = setInterval(() => {
+            this.cooldown--;
+            if (this.cooldown <= 0) {
+                this.cooldown = 0;
+                clearInterval(this.cooldownTimer);
+                this.cooldownTimer = null;
+            }
+            this.updateCooldownUI();
+        }, 1000);
+    }
+
+    stopCooldown() {
+        if (this.cooldownTimer) {
+            clearInterval(this.cooldownTimer);
+            this.cooldownTimer = null;
+        }
+        this.cooldown = 0;
+        this.updateCooldownUI();
+    }
+
+    updateCooldownUI() {
+        const btn = document.getElementById('bankSubmitBtn');
+        if (!btn) return;
+        if (this.cooldown > 0) {
+            btn.disabled = true;
+            btn.textContent = `冷却中 ${this.cooldown}s`;
+            btn.classList.add('btn-disabled');
+        } else {
+            btn.disabled = false;
+            btn.textContent = '提交答案';
+            btn.classList.remove('btn-disabled');
         }
     }
 
@@ -1012,6 +1065,10 @@ class AnswerSimulator {
         if (!this.currentBankPaper) return;
         if (this.bankSubmitted) {
             this.showToast('本次已结束，请重新开始', 'info');
+            return;
+        }
+        if (this.quizMode === 'rush' && this.cooldown > 0) {
+            this.showToast(`冷却中，${this.cooldown} 秒后可提交`, 'info');
             return;
         }
         this.collectBankAnswers();
@@ -1049,6 +1106,7 @@ class AnswerSimulator {
                 date: new Date().toLocaleString('zh-CN', { hour12: false })
             });
             this.renderRushResult({ correctCount, total, accuracy, timeSpent });
+            this.startCooldown(30);
         } else {
             // 模拟训练：单次提交，锁定并显示答案
             this.bankSubmitted = true;
@@ -1106,6 +1164,9 @@ class AnswerSimulator {
         if (this.bankSubmitted) return;
         this.bankSubmitted = true;
         this.stopBankTimer();
+        this.stopCooldown();
+        const sideTimer = document.getElementById('sideTimer');
+        if (sideTimer) sideTimer.style.display = 'none';
         this.markBankAnswers();
         this.showToast('已显示所有题目答案', 'success');
     }
@@ -1173,6 +1234,9 @@ class AnswerSimulator {
 
     exitBankQuiz() {
         this.stopBankTimer();
+        this.stopCooldown();
+        const sideTimer = document.getElementById('sideTimer');
+        if (sideTimer) sideTimer.style.display = 'none';
         this.currentBankPaper = null;
         this.bankAnswers = {};
         this.bankSubmitted = false;
