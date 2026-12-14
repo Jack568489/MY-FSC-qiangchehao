@@ -719,10 +719,52 @@ class AnswerSimulator {
             .replace(/"/g, '&quot;');
     }
 
-    // 题干渲染：把填空下划线（____/＿）替换为带下划线的空格
+    // 题干渲染：支持 Markdown 表格，并把填空下划线（____/＿）替换为带下划线的空格
     formatStem(str) {
-        const escaped = this.escapeHtml(str);
-        return escaped.replace(/_{2,}|＿{1,}/g, '<span class="q-blank"></span>');
+        if (str == null) return '';
+        const lines = String(str).split(/\r\n|\n|\r/);
+        let html = '';
+        let i = 0;
+        while (i < lines.length) {
+            const line = lines[i];
+            if (/^\s*\|.*\|\s*$/.test(line)) {
+                // 连续表格行合并为一个表格块
+                const block = [];
+                while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+                    block.push(lines[i]);
+                    i++;
+                }
+                html += this.renderTable(block);
+            } else {
+                html += this.escapeHtml(line).replace(/_{2,}|＿{1,}/g, '<span class="q-blank"></span>');
+                i++;
+                if (i < lines.length) html += '<br>';
+            }
+        }
+        return html;
+    }
+
+    // 把 Markdown 表格行块渲染为 <table>
+    renderTable(rows) {
+        const parsed = rows.map(r => {
+            let s = r.trim();
+            if (s.charAt(0) === '|') s = s.slice(1);
+            if (s.charAt(s.length - 1) === '|') s = s.slice(0, -1);
+            return s.split('|').map(c => c.trim());
+        });
+        const isSep = cells => cells.length > 0 && cells.every(c => /^:?-+:?$/.test(c));
+        const body = parsed.filter((cells, idx) => !(idx === 1 && isSep(cells)));
+        if (body.length === 0) return '';
+        const head = body[0];
+        let out = '<table class="q-table"><thead><tr>'
+            + head.map(c => '<th>' + this.escapeHtml(c) + '</th>').join('')
+            + '</tr></thead>';
+        if (body.length > 1) {
+            out += '<tbody>'
+                + body.slice(1).map(r => '<tr>' + r.map(c => '<td>' + this.escapeHtml(c) + '</td>').join('') + '</tr>').join('')
+                + '</tbody>';
+        }
+        return '<div class="q-table-wrap">' + out + '</table></div>';
     }
 
     showBankSelection() {
