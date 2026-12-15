@@ -707,6 +707,187 @@ header p {
     justify-content: center;
 }
 
+/* 模拟抢车号结算按钮 */
+.btn-settlement {
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    color: #5a3d00;
+    box-shadow: 0 4px 12px rgba(247, 151, 30, 0.35);
+}
+
+.btn-settlement:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(247, 151, 30, 0.5);
+}
+
+/* ===== 模拟抢车号：结算界面 ===== */
+.settlement-section {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    margin: 0;
+    border-radius: 0;
+    padding: 32px 24px 42px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.section.settlement-section.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.settlement-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.settlement-congrats {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.settlement-car-number {
+    font-size: clamp(5rem, 18vw, 11rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    padding: 0 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #6b46c1;
+    animation: carNumberPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes carNumberPop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.settlement-comment {
+    display: none;
+    margin-top: 12px;
+    font-size: 1.7em;
+    font-weight: 700;
+    color: #e67e22;
+    letter-spacing: 1px;
+}
+
+.settlement-comment.show {
+    display: block;
+    animation: commentPop 0.4s ease-out;
+}
+
+@keyframes commentPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.settlement-home-msg {
+    display: none;
+    margin-top: 14px;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #e74c3c;
+}
+
+.settlement-home-msg.show {
+    display: block;
+    animation: homeMsgBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes homeMsgBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.settlement-bottom {
+    width: 100%;
+    max-width: 960px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 20px auto 0;
+}
+
+.settlement-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px 36px;
+    margin-bottom: 18px;
+}
+
+.settlement-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 120px;
+}
+
+.settlement-detail-wide {
+    flex: 1 1 240px;
+    max-width: 560px;
+}
+
+.settlement-detail-label {
+    color: #666;
+    font-size: 0.95em;
+}
+
+.settlement-detail-value {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #333;
+}
+
+.settlement-accuracies {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+}
+
+.settlement-accuracy-item {
+    background: white;
+    border: 1px solid #e3e6f0;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+}
+
+.settlement-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.settlement-signature {
+    position: absolute;
+    right: 22px;
+    bottom: 12px;
+    font-size: 0.78em;
+    color: #aaa;
+    letter-spacing: 1px;
+    pointer-events: none;
+    user-select: none;
+}
+
 /* 等待状态样式 */
 .wait-status {
     background: #fff3cd;

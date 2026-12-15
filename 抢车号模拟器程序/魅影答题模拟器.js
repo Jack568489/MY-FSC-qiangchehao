@@ -20,6 +20,8 @@ class AnswerSimulator {
         this.selectedGroups = [];
         this.quizMode = 'train';
         this.rushLog = [];
+        this.rushCleared = false;
+        this.rushClear = null;
         this.recentDrawnIds = [];
         this.cooldown = 0;
         this.cooldownTimer = null;
@@ -33,6 +35,7 @@ class AnswerSimulator {
         this.loadHistory();
         this.bindEvents();
         this.showToast('答题模拟器已启动', 'success');
+        this.checkTestPreview();
         
         // 页面卸载时清理临时数据
         window.addEventListener('beforeunload', () => {
@@ -879,6 +882,11 @@ class AnswerSimulator {
         this.bankAnswers = {};
         this.bankStartTime = Date.now();
         this.bankSubmitted = false;
+        this.rushCleared = false;
+        this.rushClear = null;
+        if (this.quizMode === 'rush') {
+            this.rushLog = [];
+        }
         this.startBankTimer();
         this.stopCooldown();
 
@@ -1085,6 +1093,12 @@ class AnswerSimulator {
     updateCooldownUI() {
         const btn = document.getElementById('bankSubmitBtn');
         if (!btn) return;
+        if (this.quizMode === 'rush' && this.rushCleared) {
+            btn.disabled = true;
+            btn.textContent = '已全部答对';
+            btn.classList.add('btn-disabled');
+            return;
+        }
         if (this.cooldown > 0) {
             btn.disabled = true;
             btn.textContent = `冷却中 ${this.cooldown}s`;
@@ -1119,6 +1133,10 @@ class AnswerSimulator {
             this.showToast(`冷却中，${this.cooldown} 秒后可提交`, 'info');
             return;
         }
+        if (this.quizMode === 'rush' && this.rushCleared) {
+            this.showToast('已全部答对，请点击「结算查看车号」', 'info');
+            return;
+        }
         this.collectBankAnswers();
         const paper = this.currentBankPaper;
         let correctCount = 0;
@@ -1131,7 +1149,8 @@ class AnswerSimulator {
 
         const total = paper.questions.length;
         const accuracy = total === 0 ? 0 : Math.round((correctCount / total) * 100);
-        const timeSpent = this.formatTime(Date.now() - this.bankStartTime);
+        const elapsedMs = Date.now() - this.bankStartTime;
+        const timeSpent = this.formatTime(elapsedMs);
 
         // 保存历史记录
         this.history.push({
@@ -1153,8 +1172,27 @@ class AnswerSimulator {
                 timeSpent: timeSpent,
                 date: new Date().toLocaleString('zh-CN', { hour12: false })
             });
+            if (total > 0 && correctCount === total) {
+                // 全部答对：记录答对所有题目的总用时并计算车号，停表等待结算
+                const car = this.calcCarNumber(elapsedMs);
+                this.rushCleared = true;
+                this.rushClear = {
+                    elapsedMs: elapsedMs,
+                    timeSpent: timeSpent,
+                    carNumber: car.number,
+                    overtime: car.overtime
+                };
+                this.stopBankTimer();
+                this.stopCooldown();
+                const timerEl = document.getElementById('bankTimer');
+                if (timerEl) timerEl.textContent = `用时: ${timeSpent}`;
+                const side = document.getElementById('sideTimerTime');
+                if (side) side.textContent = timeSpent;
+            }
             this.renderRushResult({ correctCount, total, accuracy, timeSpent });
-            this.startCooldown(30);
+            if (!this.rushCleared) {
+                this.startCooldown(30);
+            }
         } else {
             // 模拟训练：单次提交，锁定并显示答案
             this.bankSubmitted = true;
@@ -1162,7 +1200,166 @@ class AnswerSimulator {
             this.markBankAnswers();
             this.renderBankResult({ correctCount, total, accuracy, timeSpent });
         }
-        this.showToast(`得分：${correctCount}/${total}（${accuracy}%）`, accuracy === 100 ? 'success' : 'info');
+        if (this.quizMode === 'rush' && this.rushCleared) {
+            this.showToast('🎉 全部答对！点击「结算查看车号」', 'success');
+        } else {
+            this.showToast(`得分：${correctCount}/${total}（${accuracy}%）`, accuracy === 100 ? 'success' : 'info');
+        }
+    }
+
+    // 根据答对所有题目的总用时（毫秒）计算车号
+    // 0~2 分钟 → 13~30；2~3 分钟 → 31~40；3~5 分钟 → 41~60；
+    // 5~10 分钟 → 61~70；10~15 分钟 → 71~99；15 分钟及以上 → 99 并提示「回家吧孩子~」
+    calcCarNumber(elapsedMs) {
+        const seconds = Math.max(0, elapsedMs) / 1000;
+        const bands = [
+            { start: 0, end: 120, min: 13, max: 30 },
+            { start: 120, end: 180, min: 31, max: 40 },
+            { start: 180, end: 300, min: 41, max: 60 },
+            { start: 300, end: 600, min: 61, max: 70 },
+            { start: 600, end: 900, min: 71, max: 99 }
+        ];
+        if (seconds >= 900) {
+            return { number: 99, overtime: true };
+        }
+        for (const band of bands) {
+            if (seconds >= band.start && seconds < band.end) {
+                const ratio = (seconds - band.start) / (band.end - band.start);
+                const number = band.min + Math.floor(ratio * (band.max - band.min + 1));
+                return { number: Math.min(number, band.max), overtime: false };
+            }
+        }
+        return { number: 99, overtime: true };
+    }
+
+    // 根据答对所有题目的总用时（毫秒）返回结算评语
+    // ≤1 分钟：牛逼！；1~2 分钟：有点牛逼...；2~5 分钟：还行吧...；5~15 分钟：一般...
+    // 15 分钟及以上由「回家吧孩子~」提示，不再显示评语
+    calcTimeComment(elapsedMs) {
+        const seconds = Math.max(0, elapsedMs) / 1000;
+        if (seconds <= 60) return '牛逼！';
+        if (seconds <= 120) return '有点牛逼...';
+        if (seconds <= 300) return '还行吧...';
+        if (seconds < 900) return '一般...';
+        return '';
+    }
+
+    // 显示抢车号结算界面
+    showRushSettlement() {
+        if (!this.rushCleared || !this.rushClear) {
+            this.showToast('全部答对后才能结算车号', 'error');
+            return;
+        }
+        this.stopBankTimer();
+        this.stopCooldown();
+        const sideTimer = document.getElementById('sideTimer');
+        if (sideTimer) sideTimer.style.display = 'none';
+        this.renderRushSettlement();
+        this.showSection('rushSettlement');
+    }
+
+    renderRushSettlement() {
+        const data = this.rushClear;
+        if (!data) return;
+        const carEl = document.getElementById('settlementCarNumber');
+        if (carEl) carEl.textContent = `E${String(data.carNumber).padStart(2, '0')}`;
+        const commentEl = document.getElementById('settlementComment');
+        if (commentEl) {
+            const comment = typeof data.elapsedMs === 'number' ? this.calcTimeComment(data.elapsedMs) : '';
+            commentEl.textContent = comment;
+            commentEl.classList.toggle('show', !!comment);
+        }
+        const homeMsg = document.getElementById('settlementHomeMsg');
+        if (homeMsg) homeMsg.classList.toggle('show', !!data.overtime);
+        const countEl = document.getElementById('settlementSubmitCount');
+        if (countEl) countEl.textContent = `${this.rushLog.length} 次`;
+        const accEl = document.getElementById('settlementAccuracies');
+        if (accEl) {
+            accEl.innerHTML = this.rushLog.length > 0
+                ? this.rushLog.map((r, i) => {
+                    const acc = r.total ? Math.round((r.correct / r.total) * 100) : 0;
+                    return `<span class="settlement-accuracy-item">第${i + 1}次 ${acc}%</span>`;
+                }).join('')
+                : '—';
+        }
+        const timeEl = document.getElementById('settlementTotalTime');
+        if (timeEl) timeEl.textContent = data.timeSpent;
+    }
+
+    // 从结算界面返回主菜单
+    returnToMainMenu() {
+        this.stopBankTimer();
+        this.stopCooldown();
+        const sideTimer = document.getElementById('sideTimer');
+        if (sideTimer) sideTimer.style.display = 'none';
+        this.currentBankPaper = null;
+        this.bankAnswers = {};
+        this.bankSubmitted = false;
+        this.showSection('mainMenu');
+    }
+
+    // ===== 结算界面快速测试（不答题）=====
+    // 地址栏示例：答题模拟.html?test=settlement
+    // 可选参数：seconds=秒数 / minutes=分钟数，submits=提交次数
+    checkTestPreview() {
+        let params;
+        try {
+            params = new URLSearchParams(window.location.search);
+        } catch (e) {
+            return;
+        }
+        if (params.get('test') !== 'settlement') return;
+        let seconds = 125;
+        if (params.has('minutes')) {
+            seconds = parseFloat(params.get('minutes')) * 60;
+        } else if (params.has('seconds')) {
+            seconds = parseFloat(params.get('seconds'));
+        }
+        let submits = parseInt(params.get('submits'), 10);
+        if (!Number.isFinite(submits) || submits < 1) submits = 3;
+        this.previewSettlement(Number.isFinite(seconds) ? seconds : 125, submits);
+    }
+
+    // 直接预览结算界面（测试用，不写入历史记录）
+    // totalSeconds：答对所有题目的总用时（秒）；submitCount：提交次数
+    previewSettlement(totalSeconds = 125, submitCount = 3) {
+        const seconds = Number(totalSeconds);
+        const ms = Math.max(0, Number.isFinite(seconds) ? seconds : 125) * 1000;
+        const count = Math.max(1, Math.floor(Number(submitCount) || 1));
+        const car = this.calcCarNumber(ms);
+
+        this.stopBankTimer();
+        this.stopCooldown();
+        const sideTimer = document.getElementById('sideTimer');
+        if (sideTimer) sideTimer.style.display = 'none';
+
+        this.quizMode = 'rush';
+        this.currentBankPaper = null;
+        this.bankAnswers = {};
+        this.bankSubmitted = false;
+        this.rushCleared = true;
+        this.rushClear = {
+            elapsedMs: ms,
+            timeSpent: this.formatTime(ms),
+            carNumber: car.number,
+            overtime: car.overtime
+        };
+        this.rushLog = [];
+        const total = 10;
+        for (let i = 0; i < count; i++) {
+            const isLast = i === count - 1;
+            const acc = isLast ? 100 : Math.min(90, 70 + i * 10);
+            this.rushLog.push({
+                index: i + 1,
+                correct: Math.round(total * acc / 100),
+                total: total,
+                timeSpent: this.formatTime(Math.round(ms * (i + 1) / count)),
+                date: new Date().toLocaleString('zh-CN', { hour12: false })
+            });
+        }
+        this.renderRushSettlement();
+        this.showSection('rushSettlement');
+        this.showToast('结算界面测试模式（不记录成绩）', 'info');
     }
 
     markBankAnswers() {
@@ -1238,9 +1435,10 @@ class AnswerSimulator {
                 <div class="stat-card"><h4>用时</h4><div class="big-number">${result.timeSpent}</div></div>
             </div>
             <div class="result-actions">
+                ${this.rushCleared ? '<button class="btn btn-settlement" onclick="app.showRushSettlement()">结算 · 查看车号</button>' : ''}
                 <button class="btn btn-primary" onclick="app.revealRushAnswers()">显示所有题目答案</button>
                 <button class="btn btn-secondary" onclick="app.startGroupQuiz()">再抽10题</button>
-                <button class="btn btn-secondary" onclick="showSection('mainMenu')">返回主菜单</button>
+                <button class="btn btn-secondary" onclick="app.returnToMainMenu()">返回主菜单</button>
             </div>
             <div class="error-analysis" style="margin-top: 20px;">
                 <h4 style="margin-bottom: 12px;">提交记录</h4>
@@ -1264,7 +1462,7 @@ class AnswerSimulator {
             </div>
             <div class="result-actions">
                 <button class="btn btn-primary" onclick="app.startGroupQuiz()">再抽10题</button>
-                <button class="btn btn-secondary" onclick="showSection('mainMenu')">返回主菜单</button>
+                <button class="btn btn-secondary" onclick="app.returnToMainMenu()">返回主菜单</button>
             </div>
         `;
         box.style.display = 'block';
@@ -1288,6 +1486,8 @@ class AnswerSimulator {
         this.currentBankPaper = null;
         this.bankAnswers = {};
         this.bankSubmitted = false;
+        this.rushCleared = false;
+        this.rushClear = null;
         this.showSection('mainMenu');
         this.showToast('已退出真题答题', 'info');
     }

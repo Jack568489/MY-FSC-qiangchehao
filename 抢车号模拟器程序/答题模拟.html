@@ -103,6 +103,36 @@
             </div>
         </div>
 
+        <!-- 模拟抢车号：结算界面 -->
+        <div id="rushSettlement" class="section settlement-section">
+            <div class="settlement-main">
+                <p class="settlement-congrats">恭喜，你的车号为：</p>
+                <div id="settlementCarNumber" class="settlement-car-number">E--</div>
+                <p id="settlementComment" class="settlement-comment"></p>
+                <p id="settlementHomeMsg" class="settlement-home-msg">回家吧孩子~</p>
+            </div>
+            <div class="settlement-bottom">
+                <div class="settlement-details">
+                    <div class="settlement-detail">
+                        <span class="settlement-detail-label">提交次数</span>
+                        <span id="settlementSubmitCount" class="settlement-detail-value">0</span>
+                    </div>
+                    <div class="settlement-detail settlement-detail-wide">
+                        <span class="settlement-detail-label">每次正确率</span>
+                        <span id="settlementAccuracies" class="settlement-accuracies">—</span>
+                    </div>
+                    <div class="settlement-detail">
+                        <span class="settlement-detail-label">答题总用时</span>
+                        <span id="settlementTotalTime" class="settlement-detail-value">00:00</span>
+                    </div>
+                </div>
+                <div class="settlement-actions">
+                    <button class="btn btn-primary" onclick="app.returnToMainMenu()">返回主菜单</button>
+                </div>
+            </div>
+            <div class="settlement-signature">魅影电控组巨献</div>
+        </div>
+
         <!-- 消息提示 -->
         <div id="toast" class="toast" style="display: none;">
             <span id="toastMessage"></span>
